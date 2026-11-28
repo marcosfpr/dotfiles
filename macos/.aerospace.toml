@@ -1,4 +1,11 @@
+config-version = 2
+
 start-at-login = true
+
+persistent-workspaces = [
+  "1", "2", "3", "4", "5",
+  "6", "7", "8", "9", "10"
+]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -9,25 +16,33 @@ default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # ==============================================================================
-# AUTO-ASSIGN APPS TO WORKSPACES
+# APPS TO WORKSPACES
 # ==============================================================================
-on-window-detected = [
-  { if = 'test %{app-bundle-id} = org.alacritty', run = 'move-node-to-workspace 1' },
-  { if = 'test %{app-bundle-id} = org.mozilla.firefox', run = 'move-node-to-workspace 2' },
-  { if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap', run = 'move-node-to-workspace 6' },
-]
+[[on-window-detected]]
+if.app-id = 'org.alacritty'
+run = 'move-node-to-workspace 1'
 
-# Gaps (adjust to taste, set to 0 for pure classic i3)
+[[on-window-detected]]
+if.app-id = 'org.mozilla.firefox'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.tinyspeck.slackmacgap'
+run = 'move-node-to-workspace 6'
+
+# ==============================================================================
+# GAPS
+# ==============================================================================
 [gaps]
-inner.horizontal = 8
-inner.vertical = 8
-outer.left = 8
-outer.bottom = 8
-outer.top = 8
-outer.right = 8
+inner.horizontal = 0
+inner.vertical = 0
+outer.left = 0
+outer.bottom = 0
+outer.top = 0
+outer.right = 0
 
 # ==============================================================================
-# WORKSPACE TO MONITOR ASSIGNMENT (1 or 2 Monitors)
+# WORKSPACE TO MONITOR
 # ==============================================================================
 [workspace-to-monitor-force-assignment]
 1 = 'main'
@@ -42,7 +57,7 @@ outer.right = 8
 10 = ['secondary', 'main']
 
 # ==============================================================================
-# KEYBINDINGS (i3-like)
+# KEYBINDINGS
 # ==============================================================================
 [mode.main.binding]
 
@@ -62,11 +77,11 @@ alt-shift-down = 'move down'
 alt-shift-up = 'move up'
 alt-shift-right = 'move right'
 
-alt-b = 'split horizontal'
-alt-v = 'split vertical'
+alt-b = 'join-with left'
+alt-v = 'join-with down'
 alt-f = 'fullscreen'
-alt-s = 'layout v_accordion'                
-alt-w = 'layout h_accordion'               
+alt-s = 'layout v_accordion'
+alt-w = 'layout h_accordion'
 alt-e = 'layout tiles horizontal vertical'
 alt-shift-space = 'layout floating tiling'
 
@@ -93,7 +108,6 @@ alt-shift-9 = 'move-node-to-workspace 9'
 alt-shift-0 = 'move-node-to-workspace 10'
 
 alt-tab = 'workspace-back-and-forth'
-
 
 alt-left = 'focus-monitor prev'
 alt-right = 'focus-monitor next'

@@ -22,6 +22,7 @@ let mapleader = " "
 
 "line numbers"
 set number
+set numberwidth=5
 
 "backup settings
 set nobackup
@@ -257,13 +258,6 @@ function! ReloadTheme()
         echoerr "Failed to reload theme"
     endtry
 endfunction
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Netrw (File Explorer) Configuration
-" This is so buggy....
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-map <leader>e :Ex<CR>
-map <leader>t :20Lexplore<CR>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Plugins 
@@ -514,7 +508,6 @@ let g:netrw_winsize = 30
 let g:netrw_localcopydircmd = 'cp -r'
 
 autocmd FileType netrw setlocal nocursorline
-nnoremap <leader>dd :Lexplore<CR>
 
 """""""""""""""""""""""""""""""
 " => Disable highlighting 
