@@ -10,6 +10,7 @@ set termguicolors
 "enable mouse support"
 set mouse=a
 set ttymouse=sgr
+set ttyfast
 
 "cursor shape"
 set guicursor=n-v-c:block,i:ver25
@@ -272,6 +273,7 @@ call plug#begin('~/.vim/plugged')
 
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'MattesGroeger/vim-bookmarks'
+Plug 'tpope/vim-commentary'
 
 call plug#end()
 
