@@ -11,7 +11,7 @@ enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
 default-root-container-layout = 'tiles'
-default-root-container-orientation = 'auto'
+default-root-container-orientation = 'vertical'
 
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
@@ -29,6 +29,10 @@ run = 'move-node-to-workspace 2'
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = 'move-node-to-workspace 6'
+
+[[on-window-detected]]
+if = 'true'
+run = 'layout tiling'
 
 # ==============================================================================
 # GAPS
@@ -62,6 +66,7 @@ outer.right = 0
 [mode.main.binding]
 
 alt-enter = 'exec-and-forget open -n -a Alacritty'
+alt-q = 'close --quit-if-last-window'
 
 alt-h = 'focus left'
 alt-j = 'focus down'
@@ -77,12 +82,8 @@ alt-shift-down = 'move down'
 alt-shift-up = 'move up'
 alt-shift-right = 'move right'
 
-alt-b = 'join-with left'
-alt-v = 'join-with down'
-alt-f = 'fullscreen'
-alt-s = 'layout v_accordion'
-alt-w = 'layout h_accordion'
 alt-e = 'layout tiles horizontal vertical'
+alt-slash = ['flatten-workspace-tree', 'layout tiles horizontal']
 alt-shift-space = 'layout floating tiling'
 
 alt-1 = 'workspace 1'
