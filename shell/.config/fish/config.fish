@@ -14,7 +14,6 @@ abbr -a lg 'lazygit'
 abbr -a gen 'cd ~/Genesis'
 abbr -a org 'cd ~/Genesis/org'
 abbr -a probe 'cd ~/Genesis/probe'
-abbr -a ufop 'cd ~/Genesis/ufop'
 
 abbr -a dot 'cd ~/dotfiles'
 abbr -a vdot 'vim ~/dotfiles'
